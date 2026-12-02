@@ -1,0 +1,14 @@
+# Cline / Roo Code ignore file
+# Ignores files and directories that Cline should not read, search, or index
+
+node_modules/
+dist/
+.output/
+.vercel/
+.wrangler/
+.git/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
