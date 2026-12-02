@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Private browser-based tools for fund operations.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="icon" type="image/png" href="./sbisif-logo.png">
+    <link rel="apple-touch-icon" href="./sbisif-logo.png">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600&display=swap">
     <title>Applications</title>
     <style>
@@ -79,17 +80,19 @@
       .section-heading .eyebrow { margin-bottom: 5px; }
       h2 { margin: 0; color: var(--foreground); font-size: 22px; letter-spacing: -.5px; }
       .app-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: stretch; gap: 16px; }
-      .app-card { display: flex; min-width: 0; min-height: 290px; flex-direction: column; padding: 22px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease; }
+      .app-card { display: flex; min-width: 0; min-height: 190px; flex-direction: column; padding: 22px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease; }
       .app-card:not(.planned):hover { transform: translateY(-2px); border-color: var(--primary); box-shadow: 0 12px 28px rgb(15 23 42 / 9%); }
       .card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
       .icon-badge { display: grid; width: 44px; height: 44px; place-items: center; color: var(--primary); border: 1px solid var(--border); border-radius: 12px; background: var(--surface-page); }
       .icon-badge svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
       .status { display: inline-flex; align-items: center; gap: 6px; color: var(--secondary); font-size: 10px; font-weight: 750; text-transform: uppercase; }
       .status i { width: 7px; height: 7px; border-radius: 50%; background: var(--secondary); }
-      h3 { margin: 24px 0 8px; color: var(--foreground); font-size: 18px; letter-spacing: -.3px; }
-      .app-card p { margin: 0; color: var(--muted-foreground); font-size: 13px; line-height: 1.55; }
-      .app-card small { margin-top: 12px; color: var(--muted-foreground); font-size: 11px; line-height: 1.5; }
-      .button { display: inline-flex; min-height: 40px; align-items: center; justify-content: center; gap: 8px; padding: 0 13px; margin-top: auto; color: var(--primary-foreground); border: 0; border-radius: 10px; background: var(--primary); font-size: 12px; font-weight: 700; text-decoration: none; }
+      h3 { margin: 20px 0 0; color: var(--foreground); font-size: 18px; letter-spacing: -.3px; }
+      .app-card p, .app-card small { opacity: 0; max-height: 0; overflow: hidden; transition: all 0.25s ease; margin: 0; }
+      .app-card:hover p, .app-card:focus-within p, .app-card:hover small, .app-card:focus-within small { opacity: 1; max-height: 80px; margin-top: 8px; }
+      .app-card p { color: var(--muted-foreground); font-size: 13px; line-height: 1.55; }
+      .app-card small { color: var(--muted-foreground); font-size: 11px; line-height: 1.5; }
+      .button { display: inline-flex; min-height: 40px; align-items: center; justify-content: center; gap: 8px; padding: 0 13px; margin-top: 20px; color: var(--primary-foreground); border: 0; border-radius: 10px; background: var(--primary); font-size: 12px; font-weight: 700; text-decoration: none; }
       .button:hover { background: var(--brand-primary-hover); }
       .planned { position: relative; overflow: hidden; background: var(--background); }
       .planned > * { filter: blur(10px); pointer-events: none; user-select: none; }
@@ -144,7 +147,7 @@
           <div><p class="eyebrow">YOUR WORKSPACE</p><h2 id="applications-heading">Applications</h2></div>
         </div>
         <div class="app-grid">
-          <article class="app-card">
+          <article class="app-card" tabindex="0">
             <div class="card-top">
               <span class="icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg></span>
               <span class="status"><i></i>Available</span>
@@ -154,7 +157,7 @@
             <small>On-device first-pass checks for campaign copy, PDFs, images, and video.</small>
             <a class="button" href="/compliance-guard/">Open application <span aria-hidden="true">↗</span></a>
           </article>
-          <article class="app-card">
+          <article class="app-card" tabindex="0">
             <div class="card-top">
               <span class="icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5M8 9h1"/></svg></span>
               <span class="status"><i></i>Available</span>
