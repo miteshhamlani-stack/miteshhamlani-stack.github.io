@@ -80,22 +80,66 @@
       .section-heading .eyebrow { margin-bottom: 5px; }
       h2 { margin: 0; color: var(--foreground); font-size: 22px; letter-spacing: -.5px; }
       .app-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: stretch; gap: 16px; }
-      .app-card { display: flex; min-width: 0; min-height: 190px; flex-direction: column; padding: 22px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease; }
-      .app-card:not(.planned):hover { transform: translateY(-2px); border-color: var(--primary); box-shadow: 0 12px 28px rgb(15 23 42 / 9%); }
+      .app-card {
+        perspective: 1200px;
+        min-height: 260px;
+        background: transparent;
+        border: none;
+        box-shadow: none;
+        padding: 0;
+        outline: none;
+      }
+      .card-inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        min-height: 260px;
+        transform-style: preserve-3d;
+        transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: var(--card);
+        box-shadow: 0 12px 32px rgb(15 23 42 / 5%);
+      }
+      .app-card:not(.planned):hover .card-inner,
+      .app-card:not(.planned):focus-within .card-inner {
+        transform: rotateY(180deg);
+        border-color: var(--primary);
+        box-shadow: 0 16px 36px rgb(15 23 42 / 12%);
+      }
+      .card-face {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 22px;
+        border-radius: 12px;
+        background: var(--card);
+      }
+      .card-front h3 { margin: 0; color: var(--foreground); font-size: 20px; letter-spacing: -.3px; }
+      .card-back {
+        transform: rotateY(180deg);
+        background: #FFFFFF;
+        border-top: 3px solid var(--brand-secondary);
+      }
+      .app-title-sm { color: var(--foreground); font-size: 14px; font-weight: 700; }
+      .card-body { margin: auto 0; }
+      .card-body p { margin: 0 0 6px 0; color: var(--text-secondary); font-size: 13px; line-height: 1.5; }
+      .card-body small { display: block; color: var(--muted-foreground); font-size: 11px; line-height: 1.45; }
       .card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
       .icon-badge { display: grid; width: 44px; height: 44px; place-items: center; color: var(--primary); border: 1px solid var(--border); border-radius: 12px; background: var(--surface-page); }
       .icon-badge svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
       .status { display: inline-flex; align-items: center; gap: 6px; color: var(--secondary); font-size: 10px; font-weight: 750; text-transform: uppercase; }
       .status i { width: 7px; height: 7px; border-radius: 50%; background: var(--secondary); }
-      h3 { margin: 20px 0 0; color: var(--foreground); font-size: 18px; letter-spacing: -.3px; }
-      .app-card p, .app-card small { opacity: 0; max-height: 0; overflow: hidden; transition: all 0.25s ease; margin: 0; }
-      .app-card:hover p, .app-card:focus-within p, .app-card:hover small, .app-card:focus-within small { opacity: 1; max-height: 80px; margin-top: 8px; }
-      .app-card p { color: var(--muted-foreground); font-size: 13px; line-height: 1.55; }
-      .app-card small { color: var(--muted-foreground); font-size: 11px; line-height: 1.5; }
-      .button { display: inline-flex; min-height: 40px; align-items: center; justify-content: center; gap: 8px; padding: 0 13px; margin-top: 20px; color: var(--primary-foreground); border: 0; border-radius: 10px; background: var(--primary); font-size: 12px; font-weight: 700; text-decoration: none; }
+      .button { display: inline-flex; min-height: 40px; width: 100%; align-items: center; justify-content: center; gap: 8px; padding: 0 13px; color: var(--primary-foreground); border: 0; border-radius: 10px; background: var(--primary); font-size: 12px; font-weight: 700; text-decoration: none; }
       .button:hover { background: var(--brand-primary-hover); }
-      .planned { position: relative; overflow: hidden; background: var(--background); }
-      .planned > * { filter: blur(10px); pointer-events: none; user-select: none; }
+      .planned .card-inner { background: var(--background); }
+      .planned .card-face { filter: blur(8px); pointer-events: none; user-select: none; }
       .planned .icon-badge { color: var(--muted-foreground); border-color: var(--border); background: var(--muted); }
       .planned .status { color: var(--muted-foreground); }
       .planned .status i { background: var(--primary); }
@@ -119,6 +163,7 @@
         .section-heading { align-items: flex-start; flex-direction: column; gap: 6px; }
         .app-grid { grid-template-columns: 1fr; }
         .app-card { min-height: 250px; }
+        .card-inner { min-height: 250px; }
       }
     </style>
   </head>
@@ -148,38 +193,96 @@
         </div>
         <div class="app-grid">
           <article class="app-card" tabindex="0">
-            <div class="card-top">
-              <span class="icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg></span>
-              <span class="status"><i></i>Available</span>
+            <div class="card-inner">
+              <div class="card-face card-front">
+                <div class="card-top">
+                  <span class="icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+                  <span class="status"><i></i>Available</span>
+                </div>
+                <h3>Compliance Guard</h3>
+                <a class="button" href="/compliance-guard/">Open application <span aria-hidden="true">↗</span></a>
+              </div>
+              <div class="card-face card-back">
+                <div class="card-top">
+                  <span class="app-title-sm">Compliance Guard</span>
+                  <span class="status"><i></i>Available</span>
+                </div>
+                <div class="card-body">
+                  <p>Review financial advertising and investor communications before publication.</p>
+                  <small>On-device first-pass checks for campaign copy, PDFs, images, and video.</small>
+                </div>
+                <a class="button" href="/compliance-guard/">Open application <span aria-hidden="true">↗</span></a>
+              </div>
             </div>
-            <h3>Compliance Guard</h3>
-            <p>Review financial advertising and investor communications before publication.</p>
-            <small>On-device first-pass checks for campaign copy, PDFs, images, and video.</small>
-            <a class="button" href="/compliance-guard/">Open application <span aria-hidden="true">↗</span></a>
           </article>
           <article class="app-card" tabindex="0">
-            <div class="card-top">
-              <span class="icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5M8 9h1"/></svg></span>
-              <span class="status"><i></i>Available</span>
+            <div class="card-inner">
+              <div class="card-face card-front">
+                <div class="card-top">
+                  <span class="icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5M8 9h1"/></svg></span>
+                  <span class="status"><i></i>Available</span>
+                </div>
+                <h3>Document Reconciler</h3>
+                <a class="button" href="/document-reconciler/">Open application <span aria-hidden="true">↗</span></a>
+              </div>
+              <div class="card-face card-back">
+                <div class="card-top">
+                  <span class="app-title-sm">Document Reconciler</span>
+                  <span class="status"><i></i>Available</span>
+                </div>
+                <div class="card-body">
+                  <p>Compare complete lead documents against amendment notices and updates.</p>
+                  <small>Private, browser-based reconciliation with reviewed changes and export.</small>
+                </div>
+                <a class="button" href="/document-reconciler/">Open application <span aria-hidden="true">↗</span></a>
+              </div>
             </div>
-            <h3>Document Reconciler</h3>
-            <p>Compare complete lead documents against amendment notices and updates.</p>
-            <small>Private, browser-based reconciliation with reviewed changes and export.</small>
-            <a class="button" href="/document-reconciler/">Open application <span aria-hidden="true">↗</span></a>
           </article>
           <article class="app-card planned" aria-disabled="true">
-            <div class="card-top"><span class="icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span><span class="status"><i></i>Coming soon</span></div>
-            <h3>Factsheet Validator</h3>
-            <p>Review scheme factsheets and disclosures with confidence.</p>
-            <small>Planned tools for validating factsheet data and disclosures.</small>
-            <span class="button">Coming soon</span>
+            <div class="card-inner">
+              <div class="card-face card-front">
+                <div class="card-top">
+                  <span class="icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span>
+                  <span class="status"><i></i>Coming soon</span>
+                </div>
+                <h3>Factsheet Validator</h3>
+                <span class="button">Coming soon</span>
+              </div>
+              <div class="card-face card-back">
+                <div class="card-top">
+                  <span class="app-title-sm">Factsheet Validator</span>
+                  <span class="status"><i></i>Coming soon</span>
+                </div>
+                <div class="card-body">
+                  <p>Review scheme factsheets and disclosures with confidence.</p>
+                  <small>Planned tools for validating factsheet data and disclosures.</small>
+                </div>
+                <span class="button">Coming soon</span>
+              </div>
+            </div>
           </article>
           <article class="app-card planned" aria-disabled="true">
-            <div class="card-top"><span class="icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span class="status"><i></i>Coming soon</span></div>
-            <h3>Distributor Portal</h3>
-            <p>A central workspace for distributor communications and approvals.</p>
-            <small>Campaign collaboration and review workflows are planned.</small>
-            <span class="button">Coming soon</span>
+            <div class="card-inner">
+              <div class="card-face card-front">
+                <div class="card-top">
+                  <span class="icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+                  <span class="status"><i></i>Coming soon</span>
+                </div>
+                <h3>Distributor Portal</h3>
+                <span class="button">Coming soon</span>
+              </div>
+              <div class="card-face card-back">
+                <div class="card-top">
+                  <span class="app-title-sm">Distributor Portal</span>
+                  <span class="status"><i></i>Coming soon</span>
+                </div>
+                <div class="card-body">
+                  <p>A central workspace for distributor communications and approvals.</p>
+                  <small>Campaign collaboration and review workflows are planned.</small>
+                </div>
+                <span class="button">Coming soon</span>
+              </div>
+            </div>
           </article>
         </div>
       </section>
