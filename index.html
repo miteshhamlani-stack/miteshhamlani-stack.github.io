@@ -114,8 +114,14 @@
       .container { width: 100%; max-width: 80rem; margin: 0 auto; padding: 0 16px; }
       .tool-shell-accent { height: 4px; background: var(--brand-accent); }
       .tool-shell-header { height: 64px; border-bottom: 1px solid var(--border-subtle); background: var(--surface-card); }
-      .tool-shell-header-inner { display: flex; height: 100%; align-items: center; justify-content: space-between; gap: 12px; }
+      .tool-shell-header-inner { display: flex; height: 100%; align-items: center; justify-content: space-between; gap: 1rem; }
       .tool-shell-header-brand { display: flex; min-width: 0; align-items: center; gap: 14px; }
+      .tool-shell-header-right { display: inline-flex; align-items: center; gap: 0.625rem; flex-shrink: 0; }
+      .theme-switcher { display: inline-flex; align-items: center; gap: 2px; padding: 2px; border: 1px solid var(--border-subtle); border-radius: 9999px; background: var(--surface-page); }
+      .theme-switcher button { display: inline-grid; place-items: center; width: 28px; height: 28px; border: 0; border-radius: 50%; background: transparent; color: var(--text-secondary); cursor: pointer; padding: 0; }
+      .theme-switcher button[aria-pressed="true"] { background: var(--surface-card); color: var(--brand-primary); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+      .text-scale-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 32px; padding: 0 10px; border: 1px solid var(--border-subtle); border-radius: 9999px; background: var(--surface-page); color: var(--text-primary); font-size: 12px; font-weight: 700; cursor: pointer; }
+      .text-scale-btn[aria-pressed="true"] { background: var(--brand-primary); color: var(--text-on-primary, #fff); border-color: var(--brand-primary); }
       .tool-shell-logo { display: inline-flex; width: 40px; height: 40px; flex: 0 0 auto; align-items: center; justify-content: center; }
       .tool-shell-logo img { width: 40px; height: 40px; object-fit: contain; border-radius: 50%; }
       .tool-shell-divider { width: 1px; height: 30px; background: var(--border); }
