@@ -56,20 +56,56 @@
         --ring: var(--brand-secondary);
         --font-display: "Fraunces", serif;
         --font-sans: "Manrope", sans-serif;
-        --sbisif-navy: var(--brand-primary);
-        --sbisif-navy-hover: var(--brand-primary-hover);
-        --sbisif-accent: var(--brand-accent);
-        --sbisif-canvas: var(--surface-page);
-        --sbisif-surface: var(--surface-card);
-        --sbisif-border: var(--border-subtle);
-        --sbisif-text: var(--text-primary);
-        --sbisif-muted: var(--text-secondary);
-        --sbisif-text-muted: var(--text-secondary);
-        --sbisif-navy-soft: var(--surface-page);
-        --sbisif-navy-border: var(--brand-secondary);
         font-family: var(--font-sans), sans-serif;
         color: var(--foreground);
         background: var(--background);
+      }
+
+      .dark {
+        color-scheme: dark;
+        --surface-page: #0D0E12;
+        --surface-card: #14161D;
+        --border-subtle: rgba(255, 255, 255, 0.08);
+        --text-primary: #F3F4F6;
+        --text-secondary: #9CA3AF;
+        --brand-primary: #FBBF24;
+        --brand-primary-hover: #F59E0B;
+        --brand-secondary: #10B981;
+        --brand-accent: #FBBF24;
+        --background: #0D0E12;
+        --foreground: #F3F4F6;
+        --card: #14161D;
+        --card-foreground: #F3F4F6;
+        --primary: #FBBF24;
+        --primary-foreground: #0D0E12;
+        --secondary: #10B981;
+        --secondary-foreground: #0D0E12;
+        --muted: #1E222B;
+        --muted-foreground: #9CA3AF;
+        --border: rgba(255, 255, 255, 0.08);
+        --input: rgba(255, 255, 255, 0.12);
+        --ring: #FBBF24;
+      }
+
+      .text-scale-112 {
+        font-size: 1.12rem;
+      }
+
+      .skip-link {
+        position: absolute;
+        top: -40px;
+        left: 0;
+        background: var(--brand-primary);
+        color: var(--text-on-primary);
+        padding: 8px 16px;
+        z-index: 100;
+        border-radius: 0 0 8px 0;
+        font-weight: 700;
+        text-decoration: none;
+        transition: top 0.2s;
+      }
+      .skip-link:focus {
+        top: 0;
       }
 
       * { box-sizing: border-box; }
@@ -186,6 +222,7 @@
     </style>
   </head>
   <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
     <div class="tool-shell-accent" aria-hidden="true"></div>
     <header class="tool-shell-header">
       <div class="container tool-shell-header-inner">
@@ -196,10 +233,24 @@
           <span class="tool-shell-divider" aria-hidden="true"></span>
           <span class="tool-shell-title">Applications</span>
         </div>
-        <span class="tool-shell-privacy" title="Documents are processed locally in your browser."><i></i>100% Browser-Private · Zero Server</span>
+        <div class="tool-shell-header-right">
+          <span class="tool-shell-privacy" title="Documents are processed locally in your browser."><i></i>100% Browser-Private · Zero Server</span>
+          <div class="theme-switcher" role="group" aria-label="Theme switcher">
+            <button type="button" aria-label="Light mode" aria-pressed="true" title="Light mode" onclick="setTheme('light')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+            </button>
+            <button type="button" aria-label="Dark mode" aria-pressed="false" title="Dark mode" onclick="setTheme('dark')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            </button>
+            <button type="button" aria-label="System theme" aria-pressed="false" title="System theme" onclick="setTheme('system')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+            </button>
+          </div>
+          <button type="button" class="text-scale-btn" aria-label="Toggle larger text" aria-pressed="false" title="Toggle text size (100% vs 112%)" onclick="toggleTextScale()">Aa</button>
+        </div>
       </div>
     </header>
-    <main class="container">
+    <main class="container" id="main-content">
       <section class="hero">
         <p class="eyebrow">DIGITAL WORKSPACE</p>
         <h1>One suite for <span>smarter fund operations.</span></h1>
@@ -310,5 +361,55 @@
         <span>© 2026</span>
       </div>
     </footer>
+    <script>
+      function updateUIState() {
+        var theme = localStorage.getItem('sbisif-theme') || 'light';
+        var textScale = localStorage.getItem('sbisif-text-scale') || '100';
+        
+        var buttons = document.querySelectorAll('.theme-switcher button');
+        buttons.forEach(function(btn) {
+          var label = btn.getAttribute('aria-label');
+          if ((theme === 'light' && label === 'Light mode') ||
+              (theme === 'dark' && label === 'Dark mode') ||
+              (theme === 'system' && label === 'System theme')) {
+            btn.setAttribute('aria-pressed', 'true');
+          } else {
+            btn.setAttribute('aria-pressed', 'false');
+          }
+        });
+
+        var scaleBtn = document.querySelector('.text-scale-btn');
+        if (scaleBtn) {
+          scaleBtn.setAttribute('aria-pressed', textScale === '112' ? 'true' : 'false');
+        }
+      }
+
+      function setTheme(t) {
+        localStorage.setItem('sbisif-theme', t);
+        if (t === 'dark' || (t === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+        updateUIState();
+      }
+
+      function toggleTextScale() {
+        var current = localStorage.getItem('sbisif-text-scale') || '100';
+        var next = current === '112' ? '100' : '112';
+        localStorage.setItem('sbisif-text-scale', next);
+        if (next === '112') {
+          document.documentElement.style.setProperty('--font-scale', '1.12');
+          document.documentElement.classList.add('text-scale-112');
+        } else {
+          document.documentElement.style.setProperty('--font-scale', '1');
+          document.documentElement.classList.remove('text-scale-112');
+        }
+        updateUIState();
+      }
+
+      window.addEventListener('DOMContentLoaded', updateUIState);
+      updateUIState();
+    </script>
   </body>
 </html>
